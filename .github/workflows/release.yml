@@ -1,0 +1,67 @@
+name: release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version (without v prefix). Defaults to manifest.json version.'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Resolve release version
+        id: ver
+        run: |
+          if [ -n "${{ github.event.inputs.version }}" ]; then
+            v="${{ github.event.inputs.version }}"
+          elif [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            v="${GITHUB_REF#refs/tags/v}"
+          else
+            v=$(node -p "require('./manifest.json').version")
+          fi
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          echo "Building release v$v"
+
+      - name: Sync manifest.json version with release version
+        run: |
+          v="${{ steps.ver.outputs.version }}"
+          node -e "
+            const fs = require('fs');
+            const m = JSON.parse(fs.readFileSync('manifest.json','utf8'));
+            m.version = process.argv[1];
+            fs.writeFileSync('manifest.json', JSON.stringify(m, null, 2) + '\n');
+          " "$v"
+
+      - name: Build zip artifact
+        env:
+          RELEASE_VERSION: ${{ steps.ver.outputs.version }}
+        run: node scripts/package.mjs
+
+      - name: Upload artifact (always, also on workflow_dispatch)
+        uses: actions/upload-artifact@v4
+        with:
+          name: input-recovery-plugin-v${{ steps.ver.outputs.version }}
+          path: dist/*.zip
+          if-no-files-found: error
+
+      - name: Create GitHub release (tag pushes only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.zip
+          generate_release_notes: true
+          name: v${{ steps.ver.outputs.version }}
