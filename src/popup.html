@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Input Recovery</h1>
+      <a id="open-options" href="#">Options</a>
+    </header>
+    <section id="status"></section>
+    <section>
+      <h2>This page</h2>
+      <div id="page-snapshots" class="snapshot-list"></div>
+    </section>
+    <section>
+      <h2>Recent on this host</h2>
+      <div id="recent-snapshots" class="snapshot-list"></div>
+    </section>
+    <template id="snapshot-row-template">
+      <div class="snapshot-row">
+        <div class="meta">
+          <div class="title"></div>
+          <div class="time"></div>
+        </div>
+        <div class="preview"></div>
+        <div class="actions">
+          <button class="copy-html">Copy HTML</button>
+          <button class="copy-text">Copy text</button>
+          <button class="restore">Restore</button>
+        </div>
+      </div>
+    </template>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

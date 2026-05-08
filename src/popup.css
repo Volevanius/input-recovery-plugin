@@ -1,0 +1,107 @@
+:root {
+  color-scheme: light dark;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  width: 420px;
+  margin: 0;
+  padding: 12px;
+  font-size: 13px;
+  background: Canvas;
+  color: CanvasText;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: 14px;
+  margin: 0;
+}
+
+h2 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 12px 0 4px;
+  opacity: 0.7;
+}
+
+a {
+  color: inherit;
+  font-size: 12px;
+}
+
+#status {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.snapshot-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.snapshot-row {
+  border: 1px solid color-mix(in srgb, CanvasText 18%, transparent);
+  border-radius: 6px;
+  padding: 8px;
+}
+
+.snapshot-row .meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  opacity: 0.8;
+  margin-bottom: 4px;
+  gap: 8px;
+}
+
+.snapshot-row .title {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.snapshot-row .preview {
+  font-size: 12px;
+  max-height: 4.5em;
+  overflow: hidden;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin-bottom: 6px;
+  opacity: 0.9;
+}
+
+.snapshot-row .actions {
+  display: flex;
+  gap: 6px;
+}
+
+button {
+  font: inherit;
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid color-mix(in srgb, CanvasText 25%, transparent);
+  background: color-mix(in srgb, Canvas 85%, CanvasText 5%);
+  color: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  background: color-mix(in srgb, Canvas 70%, CanvasText 10%);
+}
+
+.empty {
+  font-size: 12px;
+  opacity: 0.6;
+  font-style: italic;
+}

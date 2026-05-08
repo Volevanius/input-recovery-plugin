@@ -1,0 +1,53 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Input Recovery — Options</title>
+    <style>
+      :root { color-scheme: light dark; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      body { max-width: 640px; margin: 24px auto; padding: 0 16px; line-height: 1.4; }
+      h1 { font-size: 18px; }
+      h2 { font-size: 14px; margin-top: 24px; }
+      label { display: block; margin: 8px 0 4px; font-size: 13px; }
+      input[type=text], input[type=number] { font: inherit; padding: 4px 6px; width: 320px; }
+      ul.hosts { list-style: none; padding: 0; margin: 0; }
+      ul.hosts li { display: flex; gap: 8px; align-items: center; padding: 4px 0; }
+      ul.hosts li code { flex: 1; }
+      button { font: inherit; padding: 4px 10px; border-radius: 4px; cursor: pointer; }
+      .row { display: flex; gap: 8px; align-items: center; }
+      .danger { color: #c33; }
+      #status { margin-top: 12px; font-size: 12px; opacity: 0.8; min-height: 1em; }
+      .privacy { font-size: 12px; opacity: 0.75; border-left: 3px solid #88a; padding: 6px 10px; margin: 16px 0; }
+    </style>
+  </head>
+  <body>
+    <h1>Input Recovery — Options</h1>
+    <p class="privacy">Snapshots are stored only on this device, in your Chrome profile. Nothing is sent to any server.</p>
+
+    <h2>Monitored hostnames</h2>
+    <p>Only fields on these hosts are recorded.</p>
+    <ul class="hosts" id="hosts"></ul>
+    <div class="row">
+      <input id="new-host" type="text" placeholder="confluence.example.com" />
+      <button id="add-host">Add</button>
+    </div>
+
+    <h2>Retention</h2>
+    <label for="retentionDays">Keep snapshots for (days)</label>
+    <input id="retentionDays" type="number" min="1" max="90" />
+
+    <label for="maxBytesPerField">Max bytes per snapshot</label>
+    <input id="maxBytesPerField" type="number" min="10000" step="10000" />
+
+    <h2>Maintenance</h2>
+    <div class="row">
+      <button id="run-gc">Prune old snapshots now</button>
+      <button id="export">Export all data (JSON)</button>
+      <button id="clear" class="danger">Clear all snapshots</button>
+    </div>
+
+    <p id="status"></p>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>
